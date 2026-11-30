@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TicketFlow - application Web de gestion et de suivi des tickets.">
+
+    <title>Accueil | TicketFlow</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.ico">
+    <script src="js/theme.js" defer></script>
+    <script src="js/sidebar.js" defer></script>
+</head>
+
+<body>
+
+    <header id="top">
+        <button id="open-sidebar" class="sidebar-toggle"
+        aria-label="Ouvrir le menu" aria-expanded="false"
+        aria-controls="sidebar">&#9776;</button>
+        <h1>TicketFlow</h1>
+        <p>Signaler, suivre et résoudre les incidents.</p>
+        <button id="theme-toggle" class="theme-btn">&#x1F319; Mode Sombre</button>
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li>
+                    <a href="index.html" aria-current="page">Accueil</a>
+                </li>
+                <li>
+                    <a href="profile.html">Profil</a>
+                </li>
+                <li>
+                    <a href="tickets.html">Tickets</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menu latéral">
+    <h2>TicketFlow</h2>
+    <ul>
+    <li><a href="index.html" aria-current="page">Accueil</a></li>
+    <li><a href="profile.html">Profil</a></li>
+    <li><a href="tickets.html">Tickets</a></li>
+    </ul>
+    </aside>
+    <main class="main-content">
+
+        <section>
+            <h2>Présentation de TicketFlow</h2>
+
+            <p>
+                TicketFlow est une application Web qui permet aux utilisateurs
+                de signaler des incidents, de suivre leur traitement et de
+                communiquer avec les agents du support.
+            </p>
+
+            <h3>Les principales fonctionnalités</h3>
+
+            <ul>
+                <li>Créer un ticket.</li>
+                <li>Suivre le statut d'un ticket.</li>
+                <li>Commenter un ticket.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Organisation du support</h2>
+
+            <article>
+                <h3>Les fonctionnalités complémentaires</h3>
+
+                <p>
+                    TicketFlow facilite le travail des agents grâce aux
+                    fonctionnalités suivantes :
+                </p>
+
+                <ol>
+                    <li>Affectation des tickets à un agent.</li>
+                    <li>Consultation de l'historique des tickets.</li>
+                    <li>Suivi des activités à travers un tableau de bord.</li>
+                </ol>
+            </article>
+        </section>
+
+        <section>
+            <h2>Illustration de l'application</h2>
+
+            <figure>
+                <img
+                    src="images/ticketflow.png"
+                    alt="Illustration de l'application TicketFlow"
+                    width="600"
+                >
+
+                <figcaption>
+                    Gestion et suivi des tickets avec TicketFlow
+                </figcaption>
+            </figure>
+        </section>
+
+    </main>
+
+    <div class="back-to-top">
+        <p>
+            <a href="#top">Revenir en haut &uarr;</a>
+        </p>
+    </div>
+
+    <footer>
+        <p>Tous droits réservés © 2026 – TicketFlow.</p>
+
+        <p>
+            <a
+                href="https://example.com/mentions-legales"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Mentions légales
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>

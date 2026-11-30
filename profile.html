@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profil utilisateur de TicketFlow.">
+
+    <title>Profil | TicketFlow</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.ico">
+    <script src="js/theme.js" defer></script>
+    <script src="js/sidebar.js" defer></script>
+</head>
+
+<body>
+
+    <header id="top">
+        <button id="open-sidebar" class="sidebar-toggle"
+        aria-label="Ouvrir le menu" aria-expanded="false"
+        aria-controls="sidebar">&#9776;</button>
+        <h1>TicketFlow</h1>
+        <p>Signaler, suivre et résoudre les incidents.</p>
+        <button id="theme-toggle" class="theme-btn">&#x1F319; Mode Sombre</button>
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li>
+                    <a href="index.html">Accueil</a>
+                </li>
+                <li>
+                    <a href="profile.html" aria-current="page">Profil</a>
+                </li>
+                <li>
+                    <a href="tickets.html">Tickets</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <aside id="sidebar" class="sidebar" aria-label="Menu latéral">
+    <h2>TicketFlow</h2>
+    <ul>
+    <li><a href="index.html" >Accueil</a></li>
+    <li><a href="profile.html" aria-current="page">Profil</a></li>
+    <li><a href="tickets.html">Tickets</a></li>
+    </ul>
+    </aside>
+    <main class="main-content">
+
+        <section>
+            <h2>Profil utilisateur</h2>
+
+            <figure>
+                <img
+                    src="images/photo_profile.png"
+                    alt="Photo de profil de Sami Benali"
+                    width="200"
+                >
+
+                <figcaption>
+                    Photo de profil de l'utilisateur
+                </figcaption>
+            </figure>
+
+            <h3>Informations personnelles</h3>
+
+            <p>
+                <strong>Nom :</strong> Hssain Oubamh
+            </p>
+
+            <p>
+                <strong>Rôle :</strong>
+                <span data-user-role="agent">Agent support</span>
+            </p>
+
+            <p>
+                <strong>Email :</strong>
+                <a href="hssain@example.com">
+                    hssain@example.com
+                </a>
+            </p>
+
+            <p>
+                <strong>Téléphone :</strong> +212 600 000 000
+            </p>
+
+            <p>
+                <strong>Statut :</strong> Actif
+            </p>
+
+            <details>
+                <summary>
+                    Catégories de tickets maîtrisées par l'agent
+                </summary>
+
+                <ul>
+                    <li>Informatique</li>
+                    <li>Réseau</li>
+                    <li>Matériel</li>
+                    <li>Administratif</li>
+                </ul>
+            </details>
+
+        </section>
+
+    </main>
+
+    <div class="back-to-top">
+        <p>
+            <a href="#top">Revenir en haut &uarr;</a>
+        </p>
+    </div>
+
+    <footer>
+        <p>Tous droits réservés © 2026 – TicketFlow.</p>
+
+        <p>
+            <a
+                href="https://example.com/mentions-legales"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Mentions légales
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>

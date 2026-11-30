@@ -1,0 +1,462 @@
+
+/* =========================================
+   PARTIE 0 : RESET GLOBAL ET VARIABLES
+========================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Couleurs */
+    --primary-color: #2b8aed;
+    --secondary-color: #f0f4ff;
+    --accent-color: #ffb400;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --text-color: #333;
+    --bg-color: #ffffff;
+    --border-color: #dddddd;
+
+    /* Typographie */
+    --font-main: 'Segoe UI', Arial, sans-serif;
+    --font-size-base: 16px;
+    --font-size-title: 1.8rem;
+
+    /* Espacements et décoration */
+    --radius: 8px;
+    --spacing: 1rem;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+/* =========================================
+   PARTIE 1 : STYLE DU BODY
+========================================= */
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   PARTIE 2 : HEADER ET NAVIGATION
+========================================= */
+
+header,
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: var(--spacing);
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    font-size: var(--font-size-title);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Page active */
+nav a[aria-current="page"] {
+    color: var(--accent-color);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Survol */
+nav a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* Navigation au clavier */
+nav a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   PARTIE 3 : FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+footer a:hover,
+footer a:focus-visible {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+footer a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   PARTIE 4 : MAIN ET SECTIONS
+========================================= */
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing);
+    padding: var(--spacing);
+}
+
+section {
+    background-color: var(--secondary-color);
+    padding: var(--spacing);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    flex: 2;
+}
+
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+
+/* =========================================
+   PARTIE 5 : ASIDE ET FORMULAIRE
+========================================= */
+
+aside {
+    background-color: var(--secondary-color);
+    padding: var(--spacing);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+form label {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font: inherit;
+}
+
+/* Focus des champs */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border-color: var(--primary-color);
+}
+
+/* Bouton général */
+button {
+    background-color: var(--accent-color);
+    color: #333;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.6rem 1.2rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #d99a00;
+}
+
+/* Bouton de succès */
+button.success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+button.success:hover {
+    background-color: #1e8449;
+}
+
+/* Bouton de danger */
+button.danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+button.danger:hover {
+    background-color: #c0392b;
+}
+
+
+/* =========================================
+   PARTIE 6 : TABLEAU DES TICKETS
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing);
+}
+
+thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+/* Lignes paires */
+tbody tr:nth-child(even) {
+    background-color: var(--secondary-color);
+}
+
+/* Classe commune des actions */
+.action {
+display: inline-block; width: auto; margin: 0 0.25rem 0 0;
+padding: 0.25rem 0.6rem; border: none; border-radius: var(--radius);
+color: #fff; font-size: 0.9rem; cursor: pointer;
+}
+.action-edit { background-color: var(--accent-color); color: #333; }
+.action-close { background-color: var(--danger-color); }
+/* on redéclare le fond au survol : button:hover (TP2) l'écraserait sinon */
+.action-edit:hover { background-color: var(--accent-color); }
+.action-close:hover { background-color: var(--danger-color); }
+.action:hover { opacity: 0.8; }
+.empty-row td { text-align: center; font-style: italic; }
+
+
+/* =========================================
+   PARTIE 7 : LIEN REVENIR EN HAUT
+========================================= */
+
+.back-to-top {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.back-to-top a {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: background 0.3s, transform 0.3s;
+}
+
+.back-to-top a:hover {
+    background-color: #1f6fc4;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   TP3 - PARTIE 1 : MODE SOMBRE / MODE CLAIR
+========================================= */
+
+/* Bouton de changement de thème */
+
+header {
+    position: relative;
+    padding-top: 3.5rem;
+}
+
+.theme-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+
+    width: auto;
+    margin-top: 0;
+    padding: 0.5rem 1rem;
+
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid #fff;
+
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* Mode sombre */
+
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+.dark-mode header,
+.dark-mode footer {
+    background-color: #0d47a1;
+}
+
+.dark-mode section,
+.dark-mode aside {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+    background-color: #333;
+    color: #e0e0e0;
+    border-color: #555;
+}
+
+.dark-mode table tr:nth-child(even) {
+    background-color: #333;
+}
+
+.dark-mode th,
+.dark-mode td {
+    border-color: #555;
+}
+/* partie 2 de la TP°3
+/* ===== Bouton d'ouverture ===== */
+.sidebar-toggle {
+position: absolute; top: 1rem; left: 1rem;
+width: auto; margin-top: 0; padding: 0.25rem 0.6rem;
+background-color: transparent; color: #fff; border: none;
+font-size: 1.5rem; cursor: pointer;
+}
+.sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.2); }
+.sidebar-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+/* ===== Menu latéral ===== */
+.sidebar {
+position: fixed; top: 0; left:-250px;
+/* cachée par défaut */
+width: 250px; height: 100vh;
+background-color: var(--primary-color, #2b8aed); color: #fff;
+display: flex; flex-direction: column; padding: 2rem 1rem;
+box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+visibility: hidden;
+transition: left 0.3s ease, visibility 0s linear 0.3s;
+z-index: 1000;
+}
+.sidebar.open { left: 0; visibility: visible; transition: left 0.3s ease; }
+.sidebar h2 { font-size: 1.5rem; margin-bottom: 2rem; text-align: center;
+font-weight: bold; color: #fff; } /* sinon h2 du TP2 = bleu sur bleu */
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li { margin-bottom: 1rem; }
+.sidebar a {
+display: block; padding: 0.75rem 1rem; border-radius: 8px;
+text-decoration: none; color: #fff; font-weight: 500;
+transition: background-color 0.2s;
+}
+.sidebar a:hover,
+.sidebar a[aria-current="page"] { background-color: rgba(255, 255, 255, 0.2); }
+.sidebar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* La sidebar est un <aside> : on annule l'habillage hérité de aside/section */
+aside.sidebar { border: none; border-radius: 0; gap: 0; }
+body.dark-mode aside.sidebar { background-color: #0d47a1; color: #fff; border: none; }
+/* ===== Contenu principal décalé ===== */
+.main-content { transition: margin-left 0.3s ease; }
+.main-content.open { margin-left: 250px; }
+/* =========================================
+   PARTIE 8 : RESPONSIVE DESIGN
+========================================= */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+
+    main {
+        flex-direction: column;
+    }
+
+    aside,
+    section {
+        width: 100%;
+        flex: none;
+    }
+}
+
+
+/* Mobiles */
+@media (max-width: 768px) {
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+}
+@media (max-width: 768px) {
+.main-content.open { margin-left: 0; } /* sur mobile, le menu recouvre le contenu */
+}

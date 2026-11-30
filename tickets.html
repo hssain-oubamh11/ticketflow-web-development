@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Création et suivi des tickets avec TicketFlow.">
+
+    <title>Gestion des tickets | TicketFlow</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.ico">
+    <script src="js/theme.js" defer></script>
+    <script src="js/sidebar.js" defer></script>
+    <script src="js/tickets.js" defer></script>
+</head>
+
+<body>
+
+    <header id="top">
+        <button id="open-sidebar" class="sidebar-toggle"
+            aria-label="Ouvrir le menu" aria-expanded="false"
+            aria-controls="sidebar">&#9776;</button>
+        <h1>TicketFlow</h1>
+        <p>Signaler, suivre et résoudre les incidents.</p>
+        <button id="theme-toggle" class="theme-btn">&#x1F319; Mode Sombre</button>
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li>
+                    <a href="index.html">Accueil</a>
+                </li>
+                <li>
+                    <a href="profile.html">Profil</a>
+                </li>
+                <li>
+                    <a href="tickets.html" aria-current="page">Tickets</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <aside id="sidebar" class="sidebar" aria-label="Menu latéral">
+    <h2>TicketFlow</h2>
+    <ul>
+    <li><a href="index.html" >Accueil</a></li>
+    <li><a href="profile.html">Profil</a></li>
+    <li><a href="tickets.html" aria-current="page">Tickets</a></li>
+    </ul>
+    </aside>
+    <main class="main-content">
+
+        <!-- Formulaire de création -->
+        <aside>
+
+            <h2>Créer un ticket</h2>
+
+            <form id="ticketForm">
+
+                <label for="ticketTitle">Titre :</label>
+                <input
+                    type="text"
+                    id="ticketTitle"
+                    name="ticketTitle"
+                    required
+                    placeholder="Résumé du problème"
+                >
+
+                <label for="description">Description :</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    required
+                    placeholder="Décrivez le problème"
+                ></textarea>
+
+                <label for="category">Catégorie :</label>
+                <select id="category" name="category" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="informatique">Informatique</option>
+                    <option value="reseau">Réseau</option>
+                    <option value="materiel">Matériel</option>
+                    <option value="administratif">Administratif</option>
+                </select>
+
+                <label for="priority">Priorité :</label>
+                <select id="priority" name="priority" required>
+                    <option value="basse">Basse</option>
+                    <option value="normale" selected>Normale</option>
+                    <option value="haute">Haute</option>
+                    <option value="urgente">Urgente</option>
+                </select>
+
+                <label for="status">Statut :</label>
+                <select id="status" name="status">
+                    <option value="ouvert">Ouvert</option>
+                    <option value="en-cours">En cours</option>
+                    <option value="resolu">Résolu</option>
+                    <option value="ferme">Fermé</option>
+                </select>
+
+                <button type="submit" id="submitBtn" class="success">Créer le ticket</button>
+
+            </form>
+
+        </aside>
+
+
+        <!-- Tableau de suivi -->
+        <section>
+
+            <h2>Suivi des tickets</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Titre</th>
+                            <th scope="col">Catégorie</th>
+                            <th scope="col">Priorité</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ticketTableBody"> </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="back-to-top">
+        <p>
+            <a href="#top">Revenir en haut &uarr;</a>
+        </p>
+    </div>
+
+    <footer>
+        <p>Tous droits réservés © 2026 – TicketFlow.</p>
+
+        <p>
+            <a
+                href="https://example.com/mentions-legales"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Mentions légales
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>
